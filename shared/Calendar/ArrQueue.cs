@@ -275,6 +275,7 @@ public static class ArrQueue
             if (Int(record["episodeId"]) is int episodeId) item["episodeId"] = episodeId;
             if ((Int(record["seasonNumber"]) ?? Int(episode?["seasonNumber"])) is int season) item["seasonNumber"] = season;
             if (Int(episode?["episodeNumber"]) is int number) item["episodeNumber"] = number;
+            if (Int(episode?["tvdbId"]) is int tvdbId && tvdbId > 0) item["episodeTvdbId"] = tvdbId;
         }
 
         if (isAdmin && Text(record["outputPath"]) is string outputPath) item["outputPath"] = outputPath;

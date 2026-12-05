@@ -108,7 +108,7 @@ public class ArrQueueTests
         var arr = new FakeArr()
             .On("api/v3/series?tvdbId=280619", """[{"id":1,"monitored":true}]""")
             .On("api/v3/queue/details?seriesId=1&includeEpisode=true",
-                """[{"id":9,"seriesId":1,"episodeId":58,"seasonNumber":1,"status":"warning","trackedDownloadState":"downloading","errorMessage":"The download is stalled with no connections","episode":{"seasonNumber":1,"episodeNumber":4,"title":"Back to the Butcher"}}]""");
+                """[{"id":9,"seriesId":1,"episodeId":58,"seasonNumber":1,"status":"warning","trackedDownloadState":"downloading","errorMessage":"The download is stalled with no connections","episode":{"seasonNumber":1,"episodeNumber":4,"tvdbId":7712345,"title":"Back to the Butcher"}}]""");
 
         var body = Json(await ArrQueue.ReadAsync(arr.Send, true, "280619", isAdmin: false));
         var item = body["items"]![0]!;
@@ -119,6 +119,7 @@ public class ArrQueueTests
         Assert.Equal(58, (int?)item["episodeId"]);
         Assert.Equal(1, (int?)item["seasonNumber"]);
         Assert.Equal(4, (int?)item["episodeNumber"]);
+        Assert.Equal(7712345, (int?)item["episodeTvdbId"]);
         Assert.Equal("The download is stalled with no connections", (string?)item["errorMessage"]);
         Assert.Null(item["timeleft"]);
     }

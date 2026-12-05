@@ -126,14 +126,14 @@ func TestArrQueueSonarrEntriesNameTheirEpisode(t *testing.T) {
 	s, arr := newQueueServer(t, nil)
 	arr.on("GET /api/v3/series?tvdbId=280619", `[{"id":1,"monitored":true}]`).
 		on("GET /api/v3/queue/details?seriesId=1&includeEpisode=true",
-			`[{"id":9,"episodeId":58,"seasonNumber":1,"status":"warning","trackedDownloadState":"downloading","errorMessage":"No files found are eligible for import in /downloads/tv/Show.S01","episode":{"seasonNumber":1,"episodeNumber":4}}]`)
+			`[{"id":9,"episodeId":58,"seasonNumber":1,"status":"warning","trackedDownloadState":"downloading","errorMessage":"No files found are eligible for import in /downloads/tv/Show.S01","episode":{"seasonNumber":1,"episodeNumber":4,"tvdbId":7712345}}]`)
 
 	_, body := call(t, s, userMain, "GET", "/Moonfin/Seerr/Sonarr/Queue", "", map[string]any{"tvdbId": "280619"})
 	if _, ok := body["hasFile"]; ok {
 		t.Errorf("Sonarr has no series hasFile: %v", body)
 	}
 	item := body["items"].([]any)[0].(map[string]any)
-	if item["episodeId"] != 58.0 || item["seasonNumber"] != 1.0 || item["episodeNumber"] != 4.0 {
+	if item["episodeId"] != 58.0 || item["seasonNumber"] != 1.0 || item["episodeNumber"] != 4.0 || item["episodeTvdbId"] != 7712345.0 {
 		t.Errorf("episode = %v", item)
 	}
 	if item["errorMessage"] != "No files found are eligible for import in Show.S01" {

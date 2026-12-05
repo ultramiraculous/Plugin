@@ -348,6 +348,7 @@ func shapeQueueEntry(rec map[string]json.RawMessage, sonarr, admin bool) M {
 		Episode      *struct {
 			SeasonNumber  *int `json:"seasonNumber"`
 			EpisodeNumber *int `json:"episodeNumber"`
+			TvdbID        *int `json:"tvdbId"`
 		} `json:"episode"`
 	}
 	// A field of an unexpected type only leaves that field unread.
@@ -390,6 +391,9 @@ func shapeQueueEntry(rec map[string]json.RawMessage, sonarr, admin bool) M {
 		}
 		if extra.Episode != nil && extra.Episode.EpisodeNumber != nil {
 			item["episodeNumber"] = *extra.Episode.EpisodeNumber
+		}
+		if extra.Episode != nil && extra.Episode.TvdbID != nil && *extra.Episode.TvdbID > 0 {
+			item["episodeTvdbId"] = *extra.Episode.TvdbID
 		}
 	}
 	if admin && extra.OutputPath != "" {
