@@ -5,8 +5,9 @@ using Xunit;
 namespace Moonfin.Server.Tests;
 
 /// <summary>
-/// Auto downloads from the Moonfin app, the detail button limit from Smart-TV and Roku, and
-/// playlist grouping from Smart-TV travel in the synced profile under the clients' keys.
+/// Auto downloads and the quick subtitle toggle from the Moonfin app, the detail button limit
+/// from Smart-TV and Roku, and playlist grouping from Smart-TV travel in the synced profile
+/// under the clients' keys.
 /// </summary>
 public sealed class ClientOnlyKeysProfileTests
 {
@@ -15,7 +16,8 @@ public sealed class ClientOnlyKeysProfileTests
     {
         const string sent = "{\"autoDownloadEnabled\":true,\"autoDownloadBackgroundRefresh\":false," +
             "\"autoDownloadKeepUnwatched\":3,\"autoDownloadDeleteAfterHours\":48," +
-            "\"detailButtonsMaxVisible\":4,\"playlistsGroupByType\":false}";
+            "\"detailButtonsMaxVisible\":4,\"playlistsGroupByType\":false," +
+            "\"quickSubtitleToggle\":true,\"quickSubtitleToggleToast\":false}";
 
         var json = JsonSerializer.Serialize(JsonSerializer.Deserialize<MoonfinSettingsProfile>(sent));
 
@@ -25,5 +27,7 @@ public sealed class ClientOnlyKeysProfileTests
         Assert.Contains("\"autoDownloadDeleteAfterHours\":48", json);
         Assert.Contains("\"detailButtonsMaxVisible\":4", json);
         Assert.Contains("\"playlistsGroupByType\":false", json);
+        Assert.Contains("\"quickSubtitleToggle\":true", json);
+        Assert.Contains("\"quickSubtitleToggleToast\":false", json);
     }
 }

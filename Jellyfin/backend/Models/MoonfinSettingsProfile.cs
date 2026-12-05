@@ -1342,6 +1342,12 @@ public class MoonfinSettingsProfile
 
     [JsonPropertyName("playlistsGroupByType")]
     public bool? PlaylistsGroupByType { get; set; }
+
+    [JsonPropertyName("quickSubtitleToggle")]
+    public bool? QuickSubtitleToggle { get; set; }
+
+    [JsonPropertyName("quickSubtitleToggleToast")]
+    public bool? QuickSubtitleToggleToast { get; set; }
 }
 
 

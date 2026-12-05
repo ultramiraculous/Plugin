@@ -459,6 +459,8 @@ namespace Emby.Plugins.Moonfin.Models
         [JsonPropertyName("autoDownloadDeleteAfterHours")] public int? AutoDownloadDeleteAfterHours { get; set; }
         [JsonPropertyName("detailButtonsMaxVisible")] public int? DetailButtonsMaxVisible { get; set; }
         [JsonPropertyName("playlistsGroupByType")] public bool? PlaylistsGroupByType { get; set; }
+        [JsonPropertyName("quickSubtitleToggle")] public bool? QuickSubtitleToggle { get; set; }
+        [JsonPropertyName("quickSubtitleToggleToast")] public bool? QuickSubtitleToggleToast { get; set; }
     }
 
     /// <summary>
